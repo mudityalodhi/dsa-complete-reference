@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete DSA Reference</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #080c10;
+  --bg2: #0e1318;
+  --card: #111820;
+  --card2: #161e28;
+  --border: #1c2535;
+  --border2: #243045;
+  --ds:    #38c9a0;
+  --algo:  #f06a6a;
+  --java:  #f0a84a;
+  --complex: #a87ef5;
+  --search: #4ab8f5;
+  --sort:  #f5c84a;
+  --graph: #f57d4a;
+  --dp:    #8af07d;
+  --text:  #d8e6f0;
+  --muted: #4a607a;
+  --dim:   #8aa0b8;
+  --nav-bg: rgba(8,12,16,0.92);
+  --hero-grad1: #0e1825;
+  --hero-grad2: #080c10;
+  --shadow: rgba(0,0,0,0.4);
+}
+
+html.light {
+  --bg: #f0f4f8;
+  --bg2: #e4eaf2;
+  --card: #ffffff;
+  --card2: #f0f4f8;
+  --border: #d0dbe8;
+  --border2: #b8c8d8;
+  --ds:    #1a9e78;
+  --algo:  #d63030;
+  --java:  #c07020;
+  --complex: #7040c8;
+  --search: #1a88d0;
+  --sort:  #b08010;
+  --graph: #c05020;
+  --dp:    #3a9a28;
+  --text:  #1a2535;
+  --muted: #7090b0;
+  --dim:   #3a5070;
+  --nav-bg: rgba(240,244,248,0.95);
+  --hero-grad1: #dceaf8;
+  --hero-grad2: #f0f4f8;
+  --shadow: rgba(0,0,0,0.12);
+}
+
+*, *::before, *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ─── HEADER ─────────────────────────────── */
+.hero {
+  background: linear-gradient(160deg, var(--hero-grad1) 0%, var(--hero-grad2) 60%);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 24px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(56,201,160,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--ds) 0%, #4ab8f5 50%, var(--complex) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 8px; margin-top: 20px;
+}
+
+.htag {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--dim);
+  letter-spacing: 1px;
+}
+
+/* ─── NAV ─────────────────────────────────── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 4px; flex-wrap: wrap;
+  padding: 8px 16px; justify-content: center;
+}
+
+.nav a {
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nav a:hover { color: var(--text); background: var(--card2); }
+.nav a.ds    { color: var(--ds); }
+.nav a.algo  { color: var(--algo); }
+.nav a.sort  { color: var(--sort); }
+.nav a.search{ color: var(--search); }
+.nav a.graph { color: var(--graph); }
+.nav a.dp    { color: var(--dp); }
+
+/* ─── LAYOUT ──────────────────────────────── */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 32px 16px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ─── SECTION ─────────────────────────────── */
+.section { display: flex; flex-direction: column; gap: 16px; }
+
+.section-header {
+  display: flex; align-items: center; gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+}
+
+.section-title {
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.section-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-left: auto;
+  font-weight: 400;
+}
+
+/* ─── GRID LAYOUTS ────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+
+/* ─── CARD ────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+.card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.card-title .icon { font-size: 1rem; }
+
+.pill {
+  display: inline-block;
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.pill.java { background: rgba(240,168,74,0.15); color: var(--java); }
+.pill.ds   { background: rgba(56,201,160,0.12); color: var(--ds); }
+.pill.hard { background: rgba(240,106,106,0.15); color: var(--algo); }
+.pill.med  { background: rgba(240,200,74,0.15); color: var(--sort); }
+.pill.easy { background: rgba(138,240,125,0.15); color: var(--dp); }
+
+/* ─── ITEM LIST ───────────────────────────── */
+ul.items { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+ul.items li {
+  font-size: 0.75rem;
+  color: var(--dim);
+  padding: 5px 8px;
+  border-radius: 6px;
+  display: flex; align-items: baseline; gap: 8px;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1.5;
+}
+
+ul.items li:hover { background: var(--card2); color: var(--text); }
+
+ul.items li .bullet {
+  font-size: 0.5rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+ul.items li .meta {
+  margin-left: auto;
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+ul.items li .tag {
+  font-size: 0.55rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ─── COMPLEXITY TABLE ────────────────────── */
+.cxtable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  font-family: 'Fira Code', monospace;
+}
+
+.cxtable th {
+  background: var(--card2);
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border2);
+}
+
+.cxtable td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--dim);
+  vertical-align: middle;
+}
+
+.cxtable tr:last-child td { border-bottom: none; }
+.cxtable tr:hover td { background: var(--card2); color: var(--text); }
+
+.cxtable td.name { color: var(--text); font-weight: 500; font-family: 'Outfit', sans-serif; }
+
+.o-green  { color: #5ce090; font-weight: 600; }
+.o-yellow { color: #f0d04a; font-weight: 600; }
+.o-orange { color: #f0904a; font-weight: 600; }
+.o-red    { color: #f06a6a; font-weight: 600; }
+.o-blue   { color: #4ab8f5; font-weight: 600; }
+
+/* ─── BIG TREE (DS hierarchy) ────────────── */
+.tree-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 20px;
+  overflow-x: auto;
+}
+
+.tree-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 860px;
+}
+
+.tnode {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1.5px solid;
+  white-space: nowrap;
+  cursor: default;
+  position: relative;
+  transition: transform 0.15s;
+}
+.tnode:hover { transform: scale(1.04); }
+
+.tnode.root  { border-color: var(--ds); color: var(--ds); background: rgba(56,201,160,0.07); font-size:1rem; padding: 10px 30px; }
+.tnode.prim  { border-color: var(--java); color: var(--java); background: rgba(240,168,74,0.07); }
+.tnode.nonp  { border-color: var(--algo); color: var(--algo); background: rgba(240,106,106,0.07); }
+.tnode.lin   { border-color: var(--search); color: var(--search); background: rgba(74,184,245,0.07); }
+.tnode.nonlin{ border-color: var(--complex); color: var(--complex); background: rgba(168,126,245,0.07); }
+.tnode.stat  { border-color: #7af0e0; color: #7af0e0; background: rgba(122,240,224,0.07); }
+.tnode.dyn   { border-color: var(--sort); color: var(--sort); background: rgba(240,200,74,0.07); }
+.tnode.leaf  { border-color: var(--border2); color: var(--dim); background: var(--card2); font-weight:500; font-size:0.7rem; padding:5px 13px; }
+
+.tv { width: 2px; background: var(--border2); }
+.th { height: 2px; background: var(--border2); }
+
+.trow { display: flex; align-items: flex-start; }
+.tcol { display: flex; flex-direction: column; align-items: center; }
+
+/* ─── ALGO CARD SPECIAL ───────────────────── */
+.algo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.algo-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px 0 0 2px;
+}
+
+.algo-card.c-red::before    { background: var(--algo); }
+.algo-card.c-blue::before   { background: var(--search); }
+.algo-card.c-yellow::before { background: var(--sort); }
+.algo-card.c-green::before  { background: var(--dp); }
+.algo-card.c-purple::before { background: var(--complex); }
+.algo-card.c-orange::before { background: var(--graph); }
+.algo-card.c-teal::before   { background: var(--ds); }
+
+.algo-card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--shadow); }
+
+.algo-title {
+  font-size: 0.88rem; font-weight: 800; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.algo-sub { font-size: 0.68rem; color: var(--muted); margin-bottom: 12px; }
+
+/* ─── TIPS BOX ────────────────────────────── */
+.tip-box {
+  background: rgba(56,201,160,0.05);
+  border: 1px solid rgba(56,201,160,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.73rem;
+  color: var(--dim);
+  line-height: 1.7;
+}
+
+.tip-box strong { color: var(--ds); }
+
+/* ─── DIVIDER ─────────────────────────────── */
+.divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--muted); font-size: 0.65rem;
+  font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; margin: 4px 0;
+}
+.divider::before, .divider::after {
+  content:''; flex:1; height:1px; background:var(--border);
+}
+
+/* PATTERN display */
+.pattern-row {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;
+}
+.ptag {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.67rem;
+  color: var(--dim);
+  font-weight: 500;
+}
+
+/* COMPLEXITY CHEATSHEET */
+.cx-row { display:flex; flex-wrap:wrap; gap:8px; }
+.cx-chip {
+  background: var(--card2); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 8px 14px;
+  display: flex; flex-direction: column; gap: 2px;
+  min-width: 100px;
+}
+.cx-name { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing:1px; }
+.cx-val  { font-family: 'Fira Code', monospace; font-size: 0.82rem; font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .section-desc { display: none; }
+}
+
+/* ─── THEME TOGGLE ────────────────────────── */
+.theme-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--card2);
+  border: 1.5px solid var(--border2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--dim);
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.theme-btn:hover {
+  border-color: var(--ds);
+  color: var(--ds);
+  background: var(--card);
+}
+
+.theme-btn .icon {
+  font-size: 0.9rem;
+  transition: transform 0.4s ease;
+}
+
+.theme-btn:hover .icon { transform: rotate(20deg); }
+
+/* fade-in on load */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.section { animation: fadeUp 0.5s ease both; }
+.section:nth-child(1)  { animation-delay: 0.05s; }
+.section:nth-child(2)  { animation-delay: 0.1s; }
+.section:nth-child(3)  { animation-delay: 0.15s; }
+.section:nth-child(4)  { animation-delay: 0.2s; }
+.section:nth-child(5)  { animation-delay: 0.25s; }
+.section:nth-child(6)  { animation-delay: 0.3s; }
+.section:nth-child(7)  { animation-delay: 0.35s; }
+.section:nth-child(8)  { animation-delay: 0.4s; }
+.section:nth-child(9)  { animation-delay: 0.45s; }
+.section:nth-child(10) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Complete DSA Reference</h1>
+  <p class="hero-sub">Data Structures · Algorithms · Complexity · Patterns · Java</p>
+  <div class="hero-tags">
+    <span class="htag">Arrays</span><span class="htag">LinkedList</span><span class="htag">Trees</span>
+    <span class="htag">Graphs</span><span class="htag">Sorting</span><span class="htag">DP</span>
+    <span class="htag">Recursion</span><span class="htag">Backtracking</span><span class="htag">Heaps</span>
+    <span class="htag">Tries</span><span class="htag">Hashing</span><span class="htag">Two Pointer</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#ds"        class="ds">📦 Data Structures</a>
+  <a href="#arrays"    class="search">🔢 Arrays & Strings</a>
+  <a href="#linked"    class="ds">🔗 LinkedList</a>
+  <a href="#trees"     class="dp">🌲 Trees</a>
+  <a href="#graphs"    class="graph">🕸 Graphs</a>
+  <a href="#sorting"   class="sort">📊 Sorting</a>
+  <a href="#searching" class="search">🔍 Searching</a>
+  <a href="#algos"     class="algo">⚙️ Algorithms</a>
+  <a href="#dp-sec"    class="dp">🧠 Dynamic Prog.</a>
+  <a href="#patterns"  class="algo">🎯 Patterns</a>
+  <a href="#complexity">📐 Complexity</a>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">
+    <span class="icon" id="themeIcon">☀️</span>
+    <span id="themeLabel">Light Mode</span>
+  </button>
+</nav>
+
+<div class="container">
+
+<!-- ══════════════════════════════════════════
+     §1  DATA STRUCTURES HIERARCHY
+═══════════════════════════════════════════ -->
+<section class="section" id="ds">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(56,201,160,0.1);">📦</div>
+    <div class="section-title" style="color:var(--ds);">Data Structures — Full Hierarchy</div>
+    <div class="section-desc">Complete classification</div>
+  </div>
+
+  <div class="tree-section">
+    <div class="tree-root">
+
+      <!-- ROOT -->
+      <div class="tnode root">📦 Data Structures</div>
+      <div class="tv" style="height:24px;"></div>
+
+      <!-- L1 row -->
+      <div class="trow" style="align-items:flex-start;gap:0;">
+
+        <!-- LEFT connector + Primitive -->
+        <div class="tcol">
+          <div style="display:flex;align-items:flex-end;">
+            <div class="th" style="width:160px;"></div>
+          </div>
+          <div class="tv" style="height:16px;"></div>
+          <div class="tnode prim">🔷 Primitive</div>
+          <div class="tv" style="height:16px;"></div>
+          <div class="tnode leaf" style="font-size:0.62rem;padding:6px 12px;line-height:1.7;text-align:center;">
+            byte · short · int · long<br>float · double · char · boolean
+          </div>
+          <div class="tv" style="height:10px;"></div>
+          <div class="tnode leaf" style="font-size:0.6rem;color:var(--java);">Java: int[], char[], etc.</div>
+        </div>
+
+        <!-- center connector -->
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="tv" style="height:0;"></div>
+        </div>
+        <div class="th" style="width:160px;margin-top:0;"></div>
+
+        <!-- RIGHT: Non-Primitive -->
+        <div class="tcol">
+          <div style="height:0px;"></div>
+          <div class="tv" style="height:16px;"></div>
+          <div class="tnode nonp">🔶 Non-Primitive (User-Defined)</div>
+          <div class="tv" style="height:16px;"></div>
+
+          <!-- LINEAR / NON-LINEAR -->
+          <div class="trow" style="gap:0;align-items:flex-start;">
+
+            <!-- LINEAR subtree -->
+            <div class="tcol">
+              <div class="th" style="width:200px;"></div>
+              <div class="tv" style="height:14px;"></div>
+              <div class="tnode lin">📏 Linear</div>
+              <div class="tv" style="height:14px;"></div>
+
+              <div class="trow" style="gap:0;align-items:flex-start;">
+                <!-- STATIC -->
+                <div class="tcol">
+                  <div class="th" style="width:100px;"></div>
+                  <div class="tv" style="height:12px;"></div>
+                  <div class="tnode stat">Static</div>
+                  <div class="tv" style="height:12px;"></div>
+                  <div class="tnode leaf">Array</div>
+                  <div class="tv" style="height:6px;"></div>
+                  <div class="tnode leaf">String (immutable)</div>
+                </div>
+
+                <div class="th" style="width:100px;margin-top:0;"></div>
+
+                <!-- DYNAMIC -->
+                <div class="tcol">
+                  <div style="height:0px;"></div>
+                  <div class="tv" style="height:12px;"></div>
+                  <div class="tnode dyn">Dynamic</div>
+                  <div class="tv" style="height:12px;"></div>
+                  <div class="tnode leaf">ArrayList</div>
+                  <div class="tv" style="height:5px;"></div>
+                  <div class="tnode leaf">LinkedList</div>
+                  <div class="tv" style="height:5px;"></div>
+                  <div class="tnode leaf">Stack</div>
+                  <div class="tv" style="height:5px;"></div>
+                  <div class="tnode leaf">Queue</div>
+                  <div class="tv" style="height:5px;"></div>
+                  <div class="tnode leaf">Deque</div>
+                  <div class="tv" style="height:5px;"></div>
+                  <div class="tnode leaf">PriorityQueue</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="th" style="width:60px;margin-top:0;"></div>
+
+            <!-- NON-LINEAR subtree -->
+            <div class="tcol">
+              <div style="height:0px;"></div>
+              <div class="tv" style="height:14px;"></div>
+              <div class="tnode nonlin">🌐 Non-Linear</div>
+              <div class="tv" style="height:14px;"></div>
+              <div class="tnode leaf">Binary Tree</div>
+              <div class="tv" style="height:5px;"></div>
+              <div class="tnode leaf">BST</div>
+              <div class="tv" style="height:5px;"></div>
+              <div class="tnode leaf">AVL Tree</div>
+              <div class="tv" style="height:5px;"></div>
+              <div class="tnode leaf">Heap (Min/Max)</div>
+              <div class="tv" style="height:5px;"></div>
+              <div class="tnode leaf">Trie</div>
+              <div class="tv" style="height:5px;"></div>
+              <div class="tnode leaf">Graph</div>
+              <div class="tv" style="height:5px;"></div>
+              <div class="tnode leaf">HashMap / HashSet</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §2  ARRAYS & STRINGS
+═══════════════════════════════════════════ -->
+<section class="section" id="arrays">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(74,184,245,0.1);">🔢</div>
+    <div class="section-title" style="color:var(--search);">Arrays & Strings</div>
+    <div class="section-desc">Most common in interviews</div>
+  </div>
+
+  <div class="grid-3">
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search);">📌 Array Basics</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Fixed size, contiguous memory<span class="meta">O(1) access</span></li>
+        <li><span class="bullet">▸</span>1D, 2D, 3D arrays<span class="meta">int[][]</span></li>
+        <li><span class="bullet">▸</span>Static in Java → int[], dynamic → ArrayList</li>
+        <li><span class="bullet">▸</span>Insertion/deletion → O(n) (shifting)</li>
+        <li><span class="bullet">▸</span>Search (unsorted) → O(n)</li>
+        <li><span class="bullet">▸</span>Search (sorted) → O(log n) binary</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search);">🔑 Key Techniques</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Two Pointer (left, right)<span class="tag" style="background:rgba(74,184,245,0.1);color:var(--search);">⭐</span></li>
+        <li><span class="bullet">▸</span>Sliding Window (fixed/variable size)<span class="tag" style="background:rgba(74,184,245,0.1);color:var(--search);">⭐</span></li>
+        <li><span class="bullet">▸</span>Prefix Sum / Cumulative Sum</li>
+        <li><span class="bullet">▸</span>Kadane's Algorithm (max subarray)</li>
+        <li><span class="bullet">▸</span>Dutch National Flag (3-way partition)</li>
+        <li><span class="bullet">▸</span>Merge Intervals</li>
+        <li><span class="bullet">▸</span>Matrix Rotation / Spiral traversal</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search);">📝 String Techniques</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>StringBuilder for mutability<span class="meta">Java</span></li>
+        <li><span class="bullet">▸</span>Anagram check → frequency map</li>
+        <li><span class="bullet">▸</span>Palindrome → two pointer</li>
+        <li><span class="bullet">▸</span>KMP Algorithm (pattern matching)</li>
+        <li><span class="bullet">▸</span>Rabin-Karp (rolling hash)</li>
+        <li><span class="bullet">▸</span>Longest Common Substring / Subseq</li>
+        <li><span class="bullet">▸</span>String compression / encoding</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §3  LINKED LIST
+═══════════════════════════════════════════ -->
+<section class="section" id="linked">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(56,201,160,0.1);">🔗</div>
+    <div class="section-title" style="color:var(--ds);">Linked List</div>
+    <div class="section-desc">Dynamic linear DS</div>
+  </div>
+
+  <div class="grid-3">
+
+    <div class="card" style="border-color:rgba(56,201,160,0.3);">
+      <div class="card-title" style="color:var(--ds);">🔗 Types</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Singly Linked List → one direction</li>
+        <li><span class="bullet">▸</span>Doubly Linked List → both directions</li>
+        <li><span class="bullet">▸</span>Circular Linked List → last→first</li>
+        <li><span class="bullet">▸</span>Java: LinkedList&lt;E&gt; (doubly)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(56,201,160,0.3);">
+      <div class="card-title" style="color:var(--ds);">⏱ Complexity</div>
+      <table class="cxtable">
+        <tr><th>Operation</th><th>Time</th></tr>
+        <tr><td class="name">Access by index</td><td class="o-red">O(n)</td></tr>
+        <tr><td class="name">Insert at head</td><td class="o-green">O(1)</td></tr>
+        <tr><td class="name">Insert at tail</td><td class="o-green">O(1)*</td></tr>
+        <tr><td class="name">Delete head</td><td class="o-green">O(1)</td></tr>
+        <tr><td class="name">Search</td><td class="o-red">O(n)</td></tr>
+      </table>
+    </div>
+
+    <div class="card" style="border-color:rgba(56,201,160,0.3);">
+      <div class="card-title" style="color:var(--ds);">🎯 Important Problems</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Reverse a LinkedList<span class="pill easy">Easy</span></li>
+        <li><span class="bullet">▸</span>Detect cycle (Floyd's algorithm)<span class="pill med">Med</span></li>
+        <li><span class="bullet">▸</span>Find middle node (slow-fast pointer)</li>
+        <li><span class="bullet">▸</span>Merge two sorted lists</li>
+        <li><span class="bullet">▸</span>Remove Nth node from end</li>
+        <li><span class="bullet">▸</span>Add two numbers as LL</li>
+        <li><span class="bullet">▸</span>Flatten multilevel LL<span class="pill hard">Hard</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §4  STACK & QUEUE
+═══════════════════════════════════════════ -->
+<section class="section" id="stack-queue">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(168,126,245,0.1);">📚</div>
+    <div class="section-title" style="color:var(--complex);">Stack & Queue</div>
+    <div class="section-desc">LIFO · FIFO</div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card" style="border-color:rgba(168,126,245,0.3);">
+      <div class="card-title" style="color:var(--complex);">📚 Stack (LIFO)</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Last In First Out → push/pop/peek<span class="meta">O(1)</span></li>
+        <li><span class="bullet">▸</span>Java: Stack&lt;E&gt; or Deque&lt;E&gt; (preferred)</li>
+        <li><span class="bullet">▸</span>Balanced Parentheses check</li>
+        <li><span class="bullet">▸</span>Next Greater Element (monotonic stack)</li>
+        <li><span class="bullet">▸</span>Expression evaluation (infix→postfix)</li>
+        <li><span class="bullet">▸</span>Min Stack (getMin in O(1))</li>
+        <li><span class="bullet">▸</span>Stock Span Problem</li>
+        <li><span class="bullet">▸</span>Largest rectangle in histogram<span class="pill hard">Hard</span></li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(168,126,245,0.3);">
+      <div class="card-title" style="color:var(--complex);">🚶 Queue (FIFO)</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>First In First Out → offer/poll/peek<span class="meta">O(1)</span></li>
+        <li><span class="bullet">▸</span>Java: Queue&lt;E&gt; via LinkedList or ArrayDeque</li>
+        <li><span class="bullet">▸</span>Circular Queue (fixed size)</li>
+        <li><span class="bullet">▸</span>Deque (double-ended queue)</li>
+        <li><span class="bullet">▸</span>PriorityQueue (min/max heap based)</li>
+        <li><span class="bullet">▸</span>BFS traversal uses Queue</li>
+        <li><span class="bullet">▸</span>Sliding Window Maximum (monotonic deque)</li>
+        <li><span class="bullet">▸</span>LRU Cache (Queue + HashMap)</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §5  TREES
+═══════════════════════════════════════════ -->
+<section class="section" id="trees">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(138,240,125,0.1);">🌲</div>
+    <div class="section-title" style="color:var(--dp);">Trees</div>
+    <div class="section-desc">Hierarchical non-linear DS</div>
+  </div>
+
+  <div class="grid-3">
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🌲 Tree Types</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Binary Tree → max 2 children</li>
+        <li><span class="bullet">▸</span>BST → left&lt;root&lt;right (sorted)</li>
+        <li><span class="bullet">▸</span>AVL Tree → self-balancing BST</li>
+        <li><span class="bullet">▸</span>Red-Black Tree → balanced BST</li>
+        <li><span class="bullet">▸</span>Heap → complete binary tree (min/max)</li>
+        <li><span class="bullet">▸</span>Trie → prefix tree for strings</li>
+        <li><span class="bullet">▸</span>Segment Tree → range queries</li>
+        <li><span class="bullet">▸</span>Fenwick / BIT → prefix sums</li>
+        <li><span class="bullet">▸</span>N-ary Tree → multiple children</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🔄 Traversals</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Inorder → Left, Root, Right<span class="tag" style="background:rgba(138,240,125,0.1);color:var(--dp);">BST sorted</span></li>
+        <li><span class="bullet">▸</span>Preorder → Root, Left, Right<span class="tag" style="background:rgba(138,240,125,0.1);color:var(--dp);">copy tree</span></li>
+        <li><span class="bullet">▸</span>Postorder → Left, Right, Root<span class="tag" style="background:rgba(138,240,125,0.1);color:var(--dp);">delete tree</span></li>
+        <li><span class="bullet">▸</span>Level-order (BFS) → row by row</li>
+        <li><span class="bullet">▸</span>Morris Traversal → O(1) space</li>
+        <li><span class="bullet">▸</span>Zigzag level order</li>
+        <li><span class="bullet">▸</span>Vertical order traversal</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🎯 Key Problems</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Height / Depth of tree</li>
+        <li><span class="bullet">▸</span>Diameter of binary tree</li>
+        <li><span class="bullet">▸</span>LCA (Lowest Common Ancestor)</li>
+        <li><span class="bullet">▸</span>Is tree balanced?</li>
+        <li><span class="bullet">▸</span>Path sum problems</li>
+        <li><span class="bullet">▸</span>Serialize / Deserialize</li>
+        <li><span class="bullet">▸</span>Invert binary tree</li>
+        <li><span class="bullet">▸</span>BST validation</li>
+        <li><span class="bullet">▸</span>Kth smallest in BST</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">⛰️ Heap (Priority Queue)</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Min-Heap → smallest at top</li>
+        <li><span class="bullet">▸</span>Max-Heap → largest at top</li>
+        <li><span class="bullet">▸</span>Java: PriorityQueue&lt;E&gt; (min by default)</li>
+        <li><span class="bullet">▸</span>Insert → O(log n), Extract → O(log n)</li>
+        <li><span class="bullet">▸</span>Heap Sort → O(n log n)</li>
+        <li><span class="bullet">▸</span>K-th largest/smallest element</li>
+        <li><span class="bullet">▸</span>Merge K sorted arrays</li>
+        <li><span class="bullet">▸</span>Top K frequent elements</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🔤 Trie (Prefix Tree)</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Each node = one character</li>
+        <li><span class="bullet">▸</span>Insert / Search / StartsWith → O(L)</li>
+        <li><span class="bullet">▸</span>Autocomplete / spell-check</li>
+        <li><span class="bullet">▸</span>Word Dictionary (add/search)</li>
+        <li><span class="bullet">▸</span>Longest common prefix</li>
+        <li><span class="bullet">▸</span>Word Search in matrix</li>
+        <li><span class="bullet">▸</span>Maximum XOR pair (Binary Trie)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §6  HASHING
+═══════════════════════════════════════════ -->
+<section class="section" id="hashing">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,168,74,0.1);">#️⃣</div>
+    <div class="section-title" style="color:var(--java);">Hashing (HashMap / HashSet)</div>
+    <div class="section-desc">O(1) average lookup</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java);">☕ Java Collections</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>HashMap&lt;K,V&gt; → key-value, O(1)</li>
+        <li><span class="bullet">▸</span>HashSet&lt;E&gt; → unique elements, O(1)</li>
+        <li><span class="bullet">▸</span>LinkedHashMap → maintains insertion order</li>
+        <li><span class="bullet">▸</span>TreeMap → sorted keys, O(log n)</li>
+        <li><span class="bullet">▸</span>TreeSet → sorted unique, O(log n)</li>
+        <li><span class="bullet">▸</span>getOrDefault(), putIfAbsent()</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java);">🔑 Common Use Cases</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Frequency count of elements</li>
+        <li><span class="bullet">▸</span>Two Sum problem</li>
+        <li><span class="bullet">▸</span>Anagram / duplicate detection</li>
+        <li><span class="bullet">▸</span>Group Anagrams</li>
+        <li><span class="bullet">▸</span>Subarray with sum K</li>
+        <li><span class="bullet">▸</span>Longest consecutive sequence</li>
+        <li><span class="bullet">▸</span>First non-repeating character</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java);">⚙️ How Hashing Works</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>hashCode() maps key → bucket index</li>
+        <li><span class="bullet">▸</span>Collision → chaining (LinkedList per bucket)</li>
+        <li><span class="bullet">▸</span>Load factor = 0.75 (default Java)</li>
+        <li><span class="bullet">▸</span>Resize when load exceeds threshold</li>
+        <li><span class="bullet">▸</span>Worst case O(n) if many collisions</li>
+        <li><span class="bullet">▸</span>Java 8+: chain converts to Red-Black Tree</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §7  GRAPHS
+═══════════════════════════════════════════ -->
+<section class="section" id="graphs">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(245,125,74,0.1);">🕸</div>
+    <div class="section-title" style="color:var(--graph);">Graphs</div>
+    <div class="section-desc">Networks, paths, cycles</div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="card" style="border-color:rgba(245,125,74,0.3);">
+      <div class="card-title" style="color:var(--graph);">📋 Types & Representation</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Directed (digraph) vs Undirected</li>
+        <li><span class="bullet">▸</span>Weighted vs Unweighted</li>
+        <li><span class="bullet">▸</span>Cyclic vs Acyclic (DAG)</li>
+        <li><span class="bullet">▸</span>Connected vs Disconnected</li>
+        <li><span class="bullet">▸</span>Adjacency List → List&lt;List&lt;Integer&gt;&gt;</li>
+        <li><span class="bullet">▸</span>Adjacency Matrix → int[][]</li>
+        <li><span class="bullet">▸</span>Edge List → List&lt;int[]&gt;</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(245,125,74,0.3);">
+      <div class="card-title" style="color:var(--graph);">🔄 Traversals</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>BFS → level-by-level (Queue)<span class="meta">O(V+E)</span></li>
+        <li><span class="bullet">▸</span>DFS → depth-first (Stack/Recursion)<span class="meta">O(V+E)</span></li>
+        <li><span class="bullet">▸</span>Topological Sort (DAG) → DFS / Kahn's BFS</li>
+        <li><span class="bullet">▸</span>Detect cycle → DFS + visited colors</li>
+        <li><span class="bullet">▸</span>Connected components → Union-Find / DFS</li>
+        <li><span class="bullet">▸</span>Bipartite check → BFS 2-coloring</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="grid-3">
+
+    <div class="card" style="border-color:rgba(245,125,74,0.3);">
+      <div class="card-title" style="color:var(--graph);">📍 Shortest Path</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>BFS → unweighted graph<span class="meta">O(V+E)</span></li>
+        <li><span class="bullet">▸</span>Dijkstra → non-negative weights<span class="meta">O(E log V)</span></li>
+        <li><span class="bullet">▸</span>Bellman-Ford → negative weights<span class="meta">O(VE)</span></li>
+        <li><span class="bullet">▸</span>Floyd-Warshall → all pairs<span class="meta">O(V³)</span></li>
+        <li><span class="bullet">▸</span>A* → heuristic-based</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(245,125,74,0.3);">
+      <div class="card-title" style="color:var(--graph);">🌳 Spanning Tree (MST)</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Prim's Algorithm → greedy, O(E log V)</li>
+        <li><span class="bullet">▸</span>Kruskal's Algorithm → sort edges, DSU</li>
+        <li><span class="bullet">▸</span>MST has V-1 edges, no cycles</li>
+        <li><span class="bullet">▸</span>Use: network design, cluster analysis</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(245,125,74,0.3);">
+      <div class="card-title" style="color:var(--graph);">🔗 Union-Find (DSU)</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Disjoint Set Union → component tracking</li>
+        <li><span class="bullet">▸</span>find() with path compression</li>
+        <li><span class="bullet">▸</span>union() by rank/size</li>
+        <li><span class="bullet">▸</span>Near O(1) per operation</li>
+        <li><span class="bullet">▸</span>Use: Kruskal, connected components, cycle detection</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §8  SORTING
+═══════════════════════════════════════════ -->
+<section class="section" id="sorting">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,200,74,0.1);">📊</div>
+    <div class="section-title" style="color:var(--sort);">Sorting Algorithms</div>
+    <div class="section-desc">Comparison & Non-comparison</div>
+  </div>
+
+  <div class="card">
+    <table class="cxtable">
+      <thead>
+        <tr>
+          <th>Algorithm</th>
+          <th>Best Case</th>
+          <th>Average Case</th>
+          <th>Worst Case</th>
+          <th>Space</th>
+          <th>Stable?</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="name">Bubble Sort</td><td class="o-green">O(n)</td><td class="o-red">O(n²)</td><td class="o-red">O(n²)</td><td class="o-green">O(1)</td><td>✅</td><td style="font-size:0.62rem;color:var(--muted);">Swaps adjacent pairs</td></tr>
+        <tr><td class="name">Selection Sort</td><td class="o-red">O(n²)</td><td class="o-red">O(n²)</td><td class="o-red">O(n²)</td><td class="o-green">O(1)</td><td>❌</td><td style="font-size:0.62rem;color:var(--muted);">Finds min each pass</td></tr>
+        <tr><td class="name">Insertion Sort</td><td class="o-green">O(n)</td><td class="o-red">O(n²)</td><td class="o-red">O(n²)</td><td class="o-green">O(1)</td><td>✅</td><td style="font-size:0.62rem;color:var(--muted);">Good for small/nearly sorted</td></tr>
+        <tr><td class="name">Merge Sort</td><td class="o-yellow">O(n log n)</td><td class="o-yellow">O(n log n)</td><td class="o-yellow">O(n log n)</td><td class="o-orange">O(n)</td><td>✅</td><td style="font-size:0.62rem;color:var(--muted);">Divide & conquer, predictable</td></tr>
+        <tr><td class="name">Quick Sort</td><td class="o-yellow">O(n log n)</td><td class="o-yellow">O(n log n)</td><td class="o-red">O(n²)</td><td class="o-green">O(log n)</td><td>❌</td><td style="font-size:0.62rem;color:var(--muted);">Fastest in practice, pivot choice matters</td></tr>
+        <tr><td class="name">Heap Sort</td><td class="o-yellow">O(n log n)</td><td class="o-yellow">O(n log n)</td><td class="o-yellow">O(n log n)</td><td class="o-green">O(1)</td><td>❌</td><td style="font-size:0.62rem;color:var(--muted);">Uses max-heap</td></tr>
+        <tr><td class="name">Counting Sort</td><td class="o-blue">O(n+k)</td><td class="o-blue">O(n+k)</td><td class="o-blue">O(n+k)</td><td class="o-orange">O(k)</td><td>✅</td><td style="font-size:0.62rem;color:var(--muted);">Non-comparison, integers only</td></tr>
+        <tr><td class="name">Radix Sort</td><td class="o-blue">O(nk)</td><td class="o-blue">O(nk)</td><td class="o-blue">O(nk)</td><td class="o-orange">O(n+k)</td><td>✅</td><td style="font-size:0.62rem;color:var(--muted);">Digit by digit, non-comparison</td></tr>
+        <tr><td class="name">Tim Sort</td><td class="o-green">O(n)</td><td class="o-yellow">O(n log n)</td><td class="o-yellow">O(n log n)</td><td class="o-orange">O(n)</td><td>✅</td><td style="font-size:0.62rem;color:var(--muted);">Java Arrays.sort() uses this</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §9  SEARCHING
+═══════════════════════════════════════════ -->
+<section class="section" id="searching">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(74,184,245,0.1);">🔍</div>
+    <div class="section-title" style="color:var(--search);">Searching Algorithms</div>
+    <div class="section-desc">Finding elements efficiently</div>
+  </div>
+
+  <div class="grid-3">
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search);">📋 Types</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Linear Search → O(n), any array</li>
+        <li><span class="bullet">▸</span>Binary Search → O(log n), sorted only</li>
+        <li><span class="bullet">▸</span>Ternary Search → O(log₃ n), unimodal</li>
+        <li><span class="bullet">▸</span>Jump Search → O(√n), sorted</li>
+        <li><span class="bullet">▸</span>Exponential Search → O(log n)</li>
+        <li><span class="bullet">▸</span>Interpolation Search → O(log log n)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search);">⭐ Binary Search Deep Dive</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Classic → find target in sorted array</li>
+        <li><span class="bullet">▸</span>Lower / Upper Bound (leftmost/rightmost)</li>
+        <li><span class="bullet">▸</span>On answer → "minimize maximum" style</li>
+        <li><span class="bullet">▸</span>Search in rotated sorted array</li>
+        <li><span class="bullet">▸</span>Find peak element</li>
+        <li><span class="bullet">▸</span>Search in 2D matrix</li>
+        <li><span class="bullet">▸</span>Sqrt(x) using binary search</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search);">☕ Java APIs</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Arrays.binarySearch(arr, key)</li>
+        <li><span class="bullet">▸</span>Collections.binarySearch(list, key)</li>
+        <li><span class="bullet">▸</span>TreeMap.floorKey() / ceilingKey()</li>
+        <li><span class="bullet">▸</span>TreeSet.floor() / ceiling()</li>
+        <li><span class="bullet">▸</span>Always: arr must be sorted first!</li>
+        <li><span class="bullet">▸</span>Returns negative if not found</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §10  CORE ALGORITHM PARADIGMS
+═══════════════════════════════════════════ -->
+<section class="section" id="algos">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,106,106,0.1);">⚙️</div>
+    <div class="section-title" style="color:var(--algo);">Algorithm Paradigms</div>
+    <div class="section-desc">Problem-solving strategies</div>
+  </div>
+
+  <div class="grid-2">
+
+    <div class="algo-card c-red">
+      <div class="algo-title" style="color:var(--algo);">⚔️ Divide & Conquer</div>
+      <div class="algo-sub">Break → Solve → Combine</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Merge Sort, Quick Sort</li>
+        <li><span class="bullet">▸</span>Binary Search</li>
+        <li><span class="bullet">▸</span>Strassen Matrix Multiplication</li>
+        <li><span class="bullet">▸</span>Closest Pair of Points</li>
+        <li><span class="bullet">▸</span>Maximum Subarray (modified)</li>
+      </ul>
+    </div>
+
+    <div class="algo-card c-green">
+      <div class="algo-title" style="color:var(--ds);">🌿 Greedy</div>
+      <div class="algo-sub">Locally optimal → Globally optimal</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Activity Selection (interval scheduling)</li>
+        <li><span class="bullet">▸</span>Fractional Knapsack</li>
+        <li><span class="bullet">▸</span>Huffman Encoding</li>
+        <li><span class="bullet">▸</span>Dijkstra's shortest path</li>
+        <li><span class="bullet">▸</span>Prim's / Kruskal's MST</li>
+        <li><span class="bullet">▸</span>Jump Game (can you reach end?)</li>
+      </ul>
+    </div>
+
+    <div class="algo-card c-orange">
+      <div class="algo-title" style="color:var(--graph);">🔁 Recursion & Backtracking</div>
+      <div class="algo-sub">Explore all possibilities → Prune</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>N-Queens problem</li>
+        <li><span class="bullet">▸</span>Sudoku Solver</li>
+        <li><span class="bullet">▸</span>Rat in Maze</li>
+        <li><span class="bullet">▸</span>Subsets / Permutations / Combinations</li>
+        <li><span class="bullet">▸</span>Word Search in matrix</li>
+        <li><span class="bullet">▸</span>Generate all valid parentheses</li>
+        <li><span class="bullet">▸</span>Letter combinations of phone number</li>
+      </ul>
+    </div>
+
+    <div class="algo-card c-blue">
+      <div class="algo-title" style="color:var(--search);">👆👆 Two Pointer & Sliding Window</div>
+      <div class="algo-sub">Linear scan with smart pointers</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Two Sum in sorted array</li>
+        <li><span class="bullet">▸</span>Container with Most Water</li>
+        <li><span class="bullet">▸</span>3Sum / 4Sum</li>
+        <li><span class="bullet">▸</span>Trapping Rain Water</li>
+        <li><span class="bullet">▸</span>Longest substring without repeats (window)</li>
+        <li><span class="bullet">▸</span>Minimum window substring</li>
+        <li><span class="bullet">▸</span>Max sum subarray of size K</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §11  DYNAMIC PROGRAMMING
+═══════════════════════════════════════════ -->
+<section class="section" id="dp-sec">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(138,240,125,0.1);">🧠</div>
+    <div class="section-title" style="color:var(--dp);">Dynamic Programming</div>
+    <div class="section-desc">Optimal substructure + Overlapping subproblems</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Core Idea:</strong> Memoization (top-down recursion + cache) ya Tabulation (bottom-up table filling). DP tab use karo jab problem mein <strong>optimal substructure</strong> ho (badi problem ka optimal sol = chhoti problems ka optimal sol) aur <strong>overlapping subproblems</strong> ho (same subproblems baar baar calculate ho rahe hon).
+  </div>
+
+  <div class="grid-3">
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🎒 Classic DP Problems</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>0/1 Knapsack → include/exclude item<span class="pill hard">Hard</span></li>
+        <li><span class="bullet">▸</span>Unbounded Knapsack → unlimited items</li>
+        <li><span class="bullet">▸</span>Coin Change → min coins for amount</li>
+        <li><span class="bullet">▸</span>Coin Change II → number of ways</li>
+        <li><span class="bullet">▸</span>Subset Sum → can we make sum T?</li>
+        <li><span class="bullet">▸</span>Equal Partition Subset</li>
+        <li><span class="bullet">▸</span>Target Sum (assign +/-)</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">📏 String / Sequence DP</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>LCS → Longest Common Subsequence</li>
+        <li><span class="bullet">▸</span>LIS → Longest Increasing Subsequence</li>
+        <li><span class="bullet">▸</span>Edit Distance (Levenshtein)</li>
+        <li><span class="bullet">▸</span>Longest Common Substring</li>
+        <li><span class="bullet">▸</span>Palindromic Substrings</li>
+        <li><span class="bullet">▸</span>Longest Palindromic Subsequence</li>
+        <li><span class="bullet">▸</span>Wildcard / Regex Matching</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">📊 Grid / Matrix DP</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Unique Paths in grid</li>
+        <li><span class="bullet">▸</span>Minimum Path Sum</li>
+        <li><span class="bullet">▸</span>Triangle minimum path</li>
+        <li><span class="bullet">▸</span>Maximal Square (1s in matrix)</li>
+        <li><span class="bullet">▸</span>Matrix Chain Multiplication</li>
+        <li><span class="bullet">▸</span>Burst Balloons</li>
+        <li><span class="bullet">▸</span>Egg Drop Problem<span class="pill hard">Hard</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="grid-2">
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🏠 House / Stock DP</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>House Robber I, II, III</li>
+        <li><span class="bullet">▸</span>Best Time to Buy/Sell Stock (I to VI)</li>
+        <li><span class="bullet">▸</span>Paint House</li>
+        <li><span class="bullet">▸</span>Jump Game II (min jumps)</li>
+        <li><span class="bullet">▸</span>Staircase → Fibonacci-based DP</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp);">🧩 DP Approaches</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>Top-Down = Recursion + Memoization (HashMap / array)</li>
+        <li><span class="bullet">▸</span>Bottom-Up = Tabulation (fill table iteratively)</li>
+        <li><span class="bullet">▸</span>Space optimization → keep only last 1-2 rows</li>
+        <li><span class="bullet">▸</span>Identify: state variables → build recurrence</li>
+        <li><span class="bullet">▸</span>Transitions = the "choices" at each state</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §12  IMPORTANT PATTERNS
+═══════════════════════════════════════════ -->
+<section class="section" id="patterns">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,106,106,0.1);">🎯</div>
+    <div class="section-title" style="color:var(--algo);">Problem-Solving Patterns</div>
+    <div class="section-desc">Recognize → Apply → Solve</div>
+  </div>
+
+  <div class="grid-4">
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search); font-size:0.78rem;">🪟 Sliding Window</div>
+      <div class="pattern-row">
+        <span class="ptag">Max sum subarray</span>
+        <span class="ptag">Longest substring</span>
+        <span class="ptag">Min window</span>
+        <span class="ptag">Anagram in string</span>
+        <span class="ptag">Fruits in basket</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(74,184,245,0.3);">
+      <div class="card-title" style="color:var(--search); font-size:0.78rem;">👆 Two Pointer</div>
+      <div class="pattern-row">
+        <span class="ptag">Two Sum</span>
+        <span class="ptag">Three Sum</span>
+        <span class="ptag">Palindrome</span>
+        <span class="ptag">Remove duplicates</span>
+        <span class="ptag">Container w/ water</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp); font-size:0.78rem;">🐢🐇 Fast & Slow Pointer</div>
+      <div class="pattern-row">
+        <span class="ptag">Cycle detection</span>
+        <span class="ptag">Middle of LL</span>
+        <span class="ptag">Happy number</span>
+        <span class="ptag">Palindrome LL</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(168,126,245,0.3);">
+      <div class="card-title" style="color:var(--complex); font-size:0.78rem;">🔀 Merge Intervals</div>
+      <div class="pattern-row">
+        <span class="ptag">Merge intervals</span>
+        <span class="ptag">Insert interval</span>
+        <span class="ptag">Meeting rooms</span>
+        <span class="ptag">Min platforms</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java); font-size:0.78rem;">🔁 Cyclic Sort</div>
+      <div class="pattern-row">
+        <span class="ptag">Find missing num</span>
+        <span class="ptag">Find all duplicates</span>
+        <span class="ptag">Find corrupt pair</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,106,106,0.3);">
+      <div class="card-title" style="color:var(--algo); font-size:0.78rem;">📊 Monotonic Stack</div>
+      <div class="pattern-row">
+        <span class="ptag">Next greater elem</span>
+        <span class="ptag">Stock span</span>
+        <span class="ptag">Histogram rect</span>
+        <span class="ptag">Trap rain water</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(138,240,125,0.3);">
+      <div class="card-title" style="color:var(--dp); font-size:0.78rem;">⛰️ Top K Elements</div>
+      <div class="pattern-row">
+        <span class="ptag">Kth largest</span>
+        <span class="ptag">Top K frequent</span>
+        <span class="ptag">K closest points</span>
+        <span class="ptag">Sort K-sorted array</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(245,125,74,0.3);">
+      <div class="card-title" style="color:var(--graph); font-size:0.78rem;">🌲 Tree BFS / DFS</div>
+      <div class="pattern-row">
+        <span class="ptag">Level order</span>
+        <span class="ptag">Right side view</span>
+        <span class="ptag">Path sum</span>
+        <span class="ptag">Diameter</span>
+        <span class="ptag">Zigzag</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §13  COMPLEXITY CHEATSHEET
+═══════════════════════════════════════════ -->
+<section class="section" id="complexity">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(168,126,245,0.1);">📐</div>
+    <div class="section-title" style="color:var(--complex);">Time & Space Complexity Cheatsheet</div>
+    <div class="section-desc">Big-O reference</div>
+  </div>
+
+  <div class="card">
+    <div class="divider" style="margin-bottom:16px;">Big-O Order (Fastest → Slowest)</div>
+    <div class="cx-row">
+      <div class="cx-chip"><div class="cx-name">Constant</div><div class="cx-val o-green">O(1)</div></div>
+      <div class="cx-chip"><div class="cx-name">Log</div><div class="cx-val o-green">O(log n)</div></div>
+      <div class="cx-chip"><div class="cx-name">Linear</div><div class="cx-val o-blue">O(n)</div></div>
+      <div class="cx-chip"><div class="cx-name">n log n</div><div class="cx-val o-yellow">O(n log n)</div></div>
+      <div class="cx-chip"><div class="cx-name">Quadratic</div><div class="cx-val o-orange">O(n²)</div></div>
+      <div class="cx-chip"><div class="cx-name">Cubic</div><div class="cx-val o-red">O(n³)</div></div>
+      <div class="cx-chip"><div class="cx-name">Exponential</div><div class="cx-val o-red">O(2ⁿ)</div></div>
+      <div class="cx-chip"><div class="cx-name">Factorial</div><div class="cx-val o-red">O(n!)</div></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title" style="color:var(--complex);">📦 DS Operations</div>
+      <table class="cxtable">
+        <tr><th>Data Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th></tr>
+        <tr><td class="name">Array</td><td class="o-green">O(1)</td><td class="o-red">O(n)</td><td class="o-red">O(n)</td><td class="o-red">O(n)</td></tr>
+        <tr><td class="name">LinkedList</td><td class="o-red">O(n)</td><td class="o-red">O(n)</td><td class="o-green">O(1)*</td><td class="o-green">O(1)*</td></tr>
+        <tr><td class="name">Stack / Queue</td><td class="o-red">O(n)</td><td class="o-red">O(n)</td><td class="o-green">O(1)</td><td class="o-green">O(1)</td></tr>
+        <tr><td class="name">HashMap</td><td class="o-green">O(1)</td><td class="o-green">O(1)</td><td class="o-green">O(1)</td><td class="o-green">O(1)</td></tr>
+        <tr><td class="name">BST</td><td class="o-yellow">O(log n)</td><td class="o-yellow">O(log n)</td><td class="o-yellow">O(log n)</td><td class="o-yellow">O(log n)</td></tr>
+        <tr><td class="name">Heap</td><td class="o-yellow">O(log n)</td><td class="o-red">O(n)</td><td class="o-yellow">O(log n)</td><td class="o-yellow">O(log n)</td></tr>
+        <tr><td class="name">Trie</td><td class="o-blue">O(L)</td><td class="o-blue">O(L)</td><td class="o-blue">O(L)</td><td class="o-blue">O(L)</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="color:var(--complex);">⚙️ Algorithm Complexity</div>
+      <table class="cxtable">
+        <tr><th>Algorithm</th><th>Time</th><th>Space</th></tr>
+        <tr><td class="name">Binary Search</td><td class="o-green">O(log n)</td><td class="o-green">O(1)</td></tr>
+        <tr><td class="name">Merge Sort</td><td class="o-yellow">O(n log n)</td><td class="o-orange">O(n)</td></tr>
+        <tr><td class="name">Quick Sort</td><td class="o-yellow">O(n log n)*</td><td class="o-green">O(log n)</td></tr>
+        <tr><td class="name">BFS / DFS</td><td class="o-blue">O(V+E)</td><td class="o-blue">O(V)</td></tr>
+        <tr><td class="name">Dijkstra</td><td class="o-yellow">O(E log V)</td><td class="o-blue">O(V)</td></tr>
+        <tr><td class="name">Floyd-Warshall</td><td class="o-red">O(V³)</td><td class="o-orange">O(V²)</td></tr>
+        <tr><td class="name">Kruskal's MST</td><td class="o-yellow">O(E log E)</td><td class="o-blue">O(V)</td></tr>
+        <tr><td class="name">Knapsack DP</td><td class="o-orange">O(nW)</td><td class="o-orange">O(nW)</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     §14  JAVA COLLECTIONS QUICK REF
+═══════════════════════════════════════════ -->
+<section class="section" id="java-col">
+  <div class="section-header">
+    <div class="section-icon" style="background:rgba(240,168,74,0.1);">☕</div>
+    <div class="section-title" style="color:var(--java);">Java Collections — Quick Reference</div>
+    <div class="section-desc">DSA mein most used APIs</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java);">📋 List Interface</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>ArrayList — fast random access O(1)</li>
+        <li><span class="bullet">▸</span>LinkedList — fast insert/delete at ends</li>
+        <li><span class="bullet">▸</span>add(), remove(), get(), size(), set()</li>
+        <li><span class="bullet">▸</span>Collections.sort(list)</li>
+        <li><span class="bullet">▸</span>Collections.reverse(list)</li>
+        <li><span class="bullet">▸</span>subList(from, to), contains()</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java);">🗺 Map Interface</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>HashMap — O(1) ops, unordered</li>
+        <li><span class="bullet">▸</span>LinkedHashMap — insertion order</li>
+        <li><span class="bullet">▸</span>TreeMap — sorted keys O(log n)</li>
+        <li><span class="bullet">▸</span>put(), get(), containsKey(), remove()</li>
+        <li><span class="bullet">▸</span>getOrDefault(key, 0)</li>
+        <li><span class="bullet">▸</span>entrySet(), keySet(), values()</li>
+      </ul>
+    </div>
+
+    <div class="card" style="border-color:rgba(240,168,74,0.3);">
+      <div class="card-title" style="color:var(--java);">🗂 Set, Queue, Stack</div>
+      <ul class="items">
+        <li><span class="bullet">▸</span>HashSet — unique, O(1)</li>
+        <li><span class="bullet">▸</span>TreeSet — sorted unique, O(log n)</li>
+        <li><span class="bullet">▸</span>PriorityQueue — min heap default</li>
+        <li><span class="bullet">▸</span>ArrayDeque — stack + queue both</li>
+        <li><span class="bullet">▸</span>Stack class — push/pop/peek</li>
+        <li><span class="bullet">▸</span>Deque&lt;E&gt; pref over Stack class</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+</div><!-- /container -->
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isLight = html.classList.toggle('light');
+    document.getElementById('themeIcon').textContent  = isLight ? '🌙' : '☀️';
+    document.getElementById('themeLabel').textContent = isLight ? 'Dark Mode' : 'Light Mode';
+    localStorage.setItem('dsa-theme', isLight ? 'light' : 'dark');
+  }
+
+  // Restore saved preference on load
+  (function() {
+    const saved = localStorage.getItem('dsa-theme');
+    if (saved === 'light') {
+      document.documentElement.classList.add('light');
+      document.getElementById('themeIcon').textContent  = '🌙';
+      document.getElementById('themeLabel').textContent = 'Dark Mode';
+    }
+  })();
+</script>
+
+</body>
+</html>
